@@ -1,0 +1,8 @@
+# Rust build output
+/target/
+
+# Packaged app bundle (regenerate with pack.sh)
+/EchoCapture.app/
+
+# OS
+.DS_Store

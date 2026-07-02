@@ -1,0 +1,23 @@
+[package]
+name = "echo-capture"
+version = "0.1.0"
+edition = "2024"
+description = "Tiny macOS helper: capture system audio (CoreAudio process tap) for the Echo Meeting Obsidian plugin."
+
+[[bin]]
+name = "echo-capture"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+hound = "3.5.1"
+ringbuf = "0.4.8"
+ctrlc = "3"
+
+# Real-time (Mode B): stream PCM over ws://localhost
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time"] }
+tokio-tungstenite = "0.29"
+futures-util = "0.3.31"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cidre = { version = "0.15", features = ["av"] }
